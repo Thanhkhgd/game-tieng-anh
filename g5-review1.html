@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review 1 – Game</title>
+<style>
+:root{
+  --navy:#0F4C81; --ink:#1B2A41; --bg:#EAF2FB; --card:#fff; --red:#E63946; --green:#2A9D8F; --gold:#FFD60A; --orange:#F4A261; --gray:#6C757D;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:20px}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.badge{background:var(--navy);color:#fff;padding:8px 18px;border-radius:12px;font-weight:700;font-family:Cambria,Georgia,serif}
+.stats{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;box-shadow:0 2px 6px rgba(15,76,129,.12)}
+.pill b{color:var(--navy)}
+button.icon{border:0;background:var(--card);border-radius:999px;padding:6px 12px;font-size:18px;cursor:pointer;box-shadow:0 2px 6px rgba(15,76,129,.12)}
+.bar{height:12px;background:#cfe0f3;border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--navy));transition:width .4s}
+.card{background:var(--card);border-radius:var(--radius);padding:22px 24px;box-shadow:0 6px 18px rgba(15,76,129,.14)}
+.qno{color:var(--gray);font-weight:700;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.prompt{font-size:30px;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.prompt .blank{display:inline-block;min-width:110px;border-bottom:4px solid var(--navy);text-align:center;color:var(--navy)}
+.pic{display:flex;justify-content:center;margin:6px 0 14px}
+.pic img{max-height:220px;max-width:100%;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.18);background:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}.prompt{font-size:24px}}
+.opt{font:inherit;font-size:26px;font-weight:700;text-align:left;padding:14px 18px;border-radius:14px;border:3px solid #cfe0f3;background:#f6faff;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;transition:transform .12s,border-color .12s,background .12s}
+.ctx{background:#f6faff;border-left:6px solid var(--navy);border-radius:10px;padding:12px 16px;margin:8px 0 14px;font-size:19px;line-height:1.5;font-weight:400}
+.opt.long{font-size:21px}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--navy);background:#fff}
+.opt .k{flex:none;width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:20px}
+.opt.right{background:#d8f3ee;border-color:var(--green)}
+.opt.right .k{background:var(--green)}
+.opt.wrong{background:#ffe1e4;border-color:var(--red);animation:shake .4s}
+.opt.wrong .k{background:var(--red)}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.typebox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.typebox input{font:inherit;font-size:32px;font-weight:700;padding:10px 16px;border-radius:14px;border:3px solid var(--navy);width:min(420px,100%);text-align:center;letter-spacing:.08em}
+.pattern{font-size:34px;letter-spacing:.35em;font-weight:700;color:var(--navy);text-align:center;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;min-height:56px}
+.chip{font:inherit;font-size:24px;font-weight:700;padding:10px 16px;border-radius:12px;border:3px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.chip:disabled{opacity:.35;cursor:default}
+.slot{background:#f6faff;border:3px dashed #9db8d6;border-radius:14px;padding:10px;min-height:76px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.slot .chip{background:var(--navy);color:#fff}
+.btn{font:inherit;font-size:24px;font-weight:700;border:0;border-radius:14px;padding:12px 28px;background:var(--navy);color:#fff;cursor:pointer;box-shadow:0 4px 0 #0a3558}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0a3558}
+.btn.alt{background:#fff;color:var(--navy);box-shadow:0 4px 0 #bcd2ea;border:2px solid var(--navy)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:14px;padding:14px 18px;border-radius:14px;font-size:22px;font-weight:700;display:none}
+.fb.show{display:block}
+.fb.ok{background:#d8f3ee;color:#0b6b5f}
+.fb.no{background:#ffe1e4;color:#a1232f}
+.fb small{display:block;font-weight:400;font-size:18px;margin-top:4px;color:var(--ink)}
+.hero{text-align:center;padding:10px 0}
+.hero h1{font-family:Cambria,Georgia,serif;font-size:48px;margin:6px 0;color:var(--navy)}
+.hero p{margin:6px 0 16px;color:var(--gray)}
+.covers{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.covers img{height:110px;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.stars{font-size:64px;letter-spacing:8px}
+.big{font-size:56px;font-weight:700;color:var(--navy)}
+.review{margin-top:12px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+@media(max-width:640px){.review{grid-template-columns:repeat(5,1fr)}}
+.review span{border-radius:10px;padding:8px;text-align:center;font-weight:700;color:#fff}
+.review .y{background:var(--green)} .review .n{background:var(--red)}
+.hidden{display:none!important}
+.confetti{position:fixed;top:-20px;width:12px;height:16px;z-index:50;pointer-events:none;animation:fall 1.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top" id="top" aria-label="Thông tin trò chơi">
+    <span class="badge">G5 · Review 1</span>
+    <div class="stats">
+      <span class="pill">⭐ <b id="score">0</b></span>
+      <span class="pill">🔥 <b id="streak">0</b></span>
+      <button class="icon" id="snd" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh">🔊</button>
+    </div>
+  </header>
+  <div class="bar" id="barwrap" aria-hidden="true"><i id="bar"></i></div>
+
+  <main class="card" id="main"></main>
+</div>
+<script>
+const IMG = {};
+const QUESTIONS = [{"t": "mc", "p": "Which word is the odd one out? (Chinese – Indian – Vietnam – Australian)", "a": "Vietnam", "o": ["Chinese", "Indian", "Vietnam", "Australian"], "e": "Vietnam là tên nước; Chinese, Indian, Australian là quốc tịch (quốc tịch của Vietnam là Vietnamese)."}, {"t": "mc", "p": "Which word is the odd one out? (countryside – pink – city – mountains)", "a": "pink", "o": ["countryside", "pink", "city", "mountains"], "e": "pink là màu hồng; còn lại là nơi em sống (I live in the …)."}, {"t": "mc", "p": "Which word is the odd one out? (violin – guitar – play – piano)", "a": "play", "o": ["violin", "guitar", "play", "piano"], "e": "play là động từ; violin, guitar, piano là nhạc cụ."}, {"t": "mc", "p": "Which word is the odd one out? (often – first – sometimes – rarely)", "a": "first", "o": ["often", "first", "sometimes", "rarely"], "e": "first là số thứ tự; often, sometimes, rarely là trạng từ chỉ tần suất."}, {"t": "mc", "p": "Which word is the odd one out? (flat – firefighter – doctor – writer)", "a": "flat", "o": ["flat", "firefighter", "doctor", "writer"], "e": "flat là căn hộ (nơi ở); firefighter, doctor, writer là nghề nghiệp."}, {"t": "mc", "p": "nationality nghĩa là gì?", "a": "quốc tịch", "o": ["quốc tịch", "nghề nghiệp", "địa chỉ", "sở thích"], "e": "nationality = quốc tịch; job = nghề nghiệp; address = địa chỉ; hobby = sở thích."}, {"t": "mc", "p": "rarely nghĩa là gì?", "a": "hiếm khi", "o": ["hiếm khi", "luôn luôn", "thỉnh thoảng", "thường xuyên"], "e": "rarely = hiếm khi; always = luôn luôn; sometimes = thỉnh thoảng; often = thường xuyên."}, {"t": "mc", "p": "Mr Brown is from Australia. His nationality is ____.", "a": "Australian", "o": ["Australian", "Australia", "Austrian", "Austria"], "e": "Quốc tịch của Australia là Australian. Austrian là người Áo (Austria) – dễ nhầm!"}, {"t": "mc", "p": "Can you tell me about yourself?", "a": "I’m in grade 5C.", "o": ["I’m in grade 5C.", "It’s on the third floor.", "Yes, I do.", "He’s American."], "e": "Câu hỏi nhờ tự giới thiệu → trả lời I’m in … / I live in …"}, {"t": "mc", "p": "Do you live in that building?", "a": "Yes, I do.", "o": ["Yes, I do.", "Yes, I am.", "No, he doesn’t.", "It’s 116 Hoa Binh Street."], "e": "Do you …? → Yes, I do. / No, I don’t."}, {"t": "mc", "p": "What nationality is he?", "a": "He’s American.", "o": ["He’s American.", "He’s tall.", "He’s a doctor.", "He lives in America."], "e": "What nationality…? hỏi quốc tịch → He’s + quốc tịch (American)."}, {"t": "mc", "p": "What do you like doing in your free time?", "a": "I like going for a walk.", "o": ["I like going for a walk.", "I’d like to be a gardener.", "I’m in grade 5C.", "Yes, I do."], "e": "Hỏi sở thích lúc rảnh → I like + V-ing (going for a walk)."}, {"t": "mc", "p": "What would you like to be in the future?", "a": "I’d like to be a gardener.", "o": ["I’d like to be a gardener.", "I like going for a walk.", "I live in the city.", "He’s American."], "e": "What would you like to be…? hỏi nghề mơ ước → I’d like to be + nghề."}, {"t": "mc", "ctx": "My name is Nam. I am Vietnamese. I live in a small village in Da Nang. My address is 105 Tran Hung Dao street. I think my village is peaceful. It’s always quiet and beautiful. The people are friendly and helpful. I am a pupil in Grade 5 at Ngo Quyen Primary school. My favourite subject at school is maths. I like solving maths problems. My favourite colour is blue. In my free time, I like playing football. I also enjoy going for a walk with my brother. My dream is to become a teacher in the future because I want to teach children.", "p": "Where does Nam live?", "a": "In a small village in Da Nang.", "o": ["In a small village in Da Nang.", "In a big city in Da Nang.", "In a small village in Hue.", "In the mountains in Da Nang."], "e": "Bài đọc: “I live in a small village in Da Nang.”"}, {"t": "mc", "ctx": "My name is Nam. I am Vietnamese. I live in a small village in Da Nang. My address is 105 Tran Hung Dao street. I think my village is peaceful. It’s always quiet and beautiful. The people are friendly and helpful. I am a pupil in Grade 5 at Ngo Quyen Primary school. My favourite subject at school is maths. I like solving maths problems. My favourite colour is blue. In my free time, I like playing football. I also enjoy going for a walk with my brother. My dream is to become a teacher in the future because I want to teach children.", "p": "What does Nam think about his village?", "a": "It’s peaceful, quiet and beautiful.", "o": ["It’s peaceful, quiet and beautiful.", "It’s noisy and busy.", "It’s big and crowded.", "It’s old and boring."], "e": "“I think my village is peaceful. It’s always quiet and beautiful.” (peaceful = yên bình)."}, {"t": "mc", "ctx": "My name is Nam. I am Vietnamese. I live in a small village in Da Nang. My address is 105 Tran Hung Dao street. I think my village is peaceful. It’s always quiet and beautiful. The people are friendly and helpful. I am a pupil in Grade 5 at Ngo Quyen Primary school. My favourite subject at school is maths. I like solving maths problems. My favourite colour is blue. In my free time, I like playing football. I also enjoy going for a walk with my brother. My dream is to become a teacher in the future because I want to teach children.", "p": "What is Nam’s address?", "a": "105 Tran Hung Dao Street", "o": ["105 Tran Hung Dao Street", "150 Tran Hung Dao Street", "105 Ngo Quyen Street", "115 Tran Hung Dao Street"], "e": "“My address is 105 Tran Hung Dao street.” Ngo Quyen là tên trường."}, {"t": "mc", "ctx": "My name is Nam. I am Vietnamese. I live in a small village in Da Nang. My address is 105 Tran Hung Dao street. I think my village is peaceful. It’s always quiet and beautiful. The people are friendly and helpful. I am a pupil in Grade 5 at Ngo Quyen Primary school. My favourite subject at school is maths. I like solving maths problems. My favourite colour is blue. In my free time, I like playing football. I also enjoy going for a walk with my brother. My dream is to become a teacher in the future because I want to teach children.", "p": "What does Nam like doing in his free time?", "a": "Playing football and going for a walk with his brother.", "o": ["Playing football and going for a walk with his brother.", "Reading stories and playing the violin.", "Surfing the internet and watering the flowers.", "Riding a bike and doing yoga."], "e": "“I like playing football. I also enjoy going for a walk with my brother.”"}, {"t": "mc", "ctx": "My name is Nam. I am Vietnamese. I live in a small village in Da Nang. My address is 105 Tran Hung Dao street. I think my village is peaceful. It’s always quiet and beautiful. The people are friendly and helpful. I am a pupil in Grade 5 at Ngo Quyen Primary school. My favourite subject at school is maths. I like solving maths problems. My favourite colour is blue. In my free time, I like playing football. I also enjoy going for a walk with my brother. My dream is to become a teacher in the future because I want to teach children.", "p": "Why does Nam want to be a teacher?", "a": "Because he wants to teach children.", "o": ["Because he wants to teach children.", "Because he lives in a village.", "Because he likes playing football.", "Because his brother is a teacher."], "e": "“My dream is to become a teacher … because I want to teach children.”"}, {"t": "mc", "p": "I report the news. I work in an office. I am a ____.", "a": "reporter", "o": ["reporter", "writer", "actor", "doctor"], "e": "report the news = đưa tin → reporter (phóng viên). writer viết truyện; actor diễn xuất."}, {"t": "mc", "p": "I act and tell stories to lots of people. I work at a ____.", "a": "theatre", "o": ["theatre", "nursing home", "fire station", "factory"], "e": "actor diễn kịch/kể chuyện cho nhiều người → làm việc ở theatre (nhà hát)."}, {"t": "mc", "p": "I plant beautiful flowers and trees. I am a ____.", "a": "gardener", "o": ["gardener", "doctor", "firefighter", "writer"], "e": "plant flowers and trees → gardener (người làm vườn)."}, {"t": "mc", "p": "I put out fire. I work in a fire station. I am a ____.", "a": "firefighter", "o": ["firefighter", "gardener", "doctor", "reporter"], "e": "put out fire = dập lửa → firefighter (lính cứu hỏa)."}, {"t": "mc", "p": "What ____ you like to be in the future? – I’d like to be a reporter.", "a": "would", "o": ["would", "do", "are", "did"], "e": "What would you like to be…? hỏi nghề mong muốn."}, {"t": "mc", "p": "Why would you like to be a doctor? – Because I’d like to ____ sick people.", "a": "help", "o": ["help", "helps", "helping", "helped"], "e": "I’d like to + V (nguyên mẫu): I’d like to help."}, {"t": "mc", "p": "I’d like to be ____ actor.", "a": "an", "o": ["a", "an", "the", "some"], "e": "actor bắt đầu bằng nguyên âm /æ/ → dùng an."}, {"t": "mc", "p": "My brother ____ playing the guitar in his free time.", "a": "likes", "o": ["likes", "like", "liking", "to like"], "e": "My brother = ngôi thứ ba số ít → thêm s: likes."}, {"t": "mc", "p": "What does your father like ____ in his free time?", "a": "doing", "o": ["doing", "do", "does", "to doing"], "e": "What does he like + V-ing…? → like doing."}, {"t": "mc", "p": "Where ____ you live? – I live in the countryside.", "a": "do", "o": ["do", "does", "are", "is"], "e": "you + động từ thường live → mượn trợ động từ do."}, {"t": "mc", "p": "What nationality ____ they? – They’re Japanese.", "a": "are", "o": ["are", "is", "do", "does"], "e": "they → dùng are."}, {"t": "mc", "p": "What’s Tom like? – He’s very ____.", "a": "helpful", "o": ["helpful", "help", "helps", "helping"], "e": "What’s he like? hỏi tính cách → dùng tính từ: helpful (hay giúp đỡ)."}, {"t": "mc", "p": "I ____ ride my bike in the park every day.", "a": "always", "o": ["always", "never", "rarely", "sometimes"], "e": "every day (mỗi ngày) → always (luôn luôn)."}, {"t": "mc", "p": "Which sentence is correct?", "a": "She likes reading stories.", "o": ["She likes reading stories.", "She like reading stories.", "She likes read stories.", "She is likes reading stories."], "e": "She + likes + V-ing."}, {"t": "mc", "p": "How do we read 116?", "a": "one hundred and sixteen", "o": ["one hundred and sixteen", "one hundred and sixty", "one hundred and sixty-one", "sixteen hundred"], "e": "116 = one hundred and sixteen; 160 = one hundred and sixty."}, {"t": "mc", "p": "Which number is “ninety-three”?", "a": "93", "o": ["93", "39", "83", "90"], "e": "ninety = 90, three = 3 → 93."}, {"t": "order", "p": "Put the words in order.", "w": ["What", "is", "he", "like?"], "a": "What is he like?", "e": "What is + he + like? – hỏi tính cách của một người."}, {"t": "order", "p": "Put the words in order.", "w": ["I", "always", "ride", "my", "bike", "in", "the", "park."], "a": "I always ride my bike in the park.", "e": "Trạng từ tần suất (always) đứng trước động từ thường (ride)."}, {"t": "order", "p": "Put the words in order.", "w": ["Because", "I’d", "like", "to", "talk", "to", "people."], "a": "Because I’d like to talk to people.", "e": "Because + I’d like to + V …: trả lời câu hỏi Why would you like to be…?"}, {"t": "type", "p": "Viết từ tiếng Anh: lính cứu hỏa", "a": "firefighter", "e": "firefighter = fire + fighter."}, {"t": "type", "p": "Viết từ tiếng Anh: quốc tịch", "a": "nationality", "e": "nationality = quốc tịch."}, {"t": "type", "p": "Viết từ tiếng Anh: vùng nông thôn", "a": "countryside", "e": "countryside = country + side."}];
+const $=s=>document.querySelector(s);
+const main=$('#main');
+let i=0,score=0,streak=0,best=0,res=[],locked=false,sound=true,actx=null;
+
+function beep(f,d,type='sine',v=.15,when=0){
+  if(!sound)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type=type;o.frequency.value=f;g.gain.value=v;
+    o.connect(g);g.connect(actx.destination);
+    const t=actx.currentTime+when;
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.start(t);o.stop(t+d);
+  }catch(e){}
+}
+const sOK=()=>{beep(660,.15);beep(880,.2,'sine',.15,.12)};
+const sNO=()=>{beep(200,.3,'square',.08)};
+const sWin=()=>{[523,659,784,1047].forEach((f,k)=>beep(f,.25,'sine',.15,k*.14))};
+$('#snd').onclick=()=>{sound=!sound;$('#snd').textContent=sound?'🔊':'🔇'};
+
+function confetti(n=24){
+  const cols=['#FFD60A','#E63946','#2A9D8F','#0F4C81','#F4A261'];
+  for(let k=0;k<n;k++){
+    const c=document.createElement('i');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=cols[k%cols.length];
+    c.style.animationDelay=Math.random()*.3+'s';c.style.animationDuration=(1+Math.random())+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),2500);
+  }
+}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function stats(){ $('#score').textContent=score; $('#streak').textContent=streak; }
+
+function start(){
+  i=0;score=0;streak=0;best=0;res=[];stats();
+  $('#bar').style.width='0';
+  main.innerHTML=`<div class="hero">
+    <h1>Review 1</h1>
+    <p>Tiếng Anh lớp 5 · Units 1–5 · 40 câu hỏi</p>
+    <div class="covers">${[].map(k=>`<img alt="" src="${IMG[k]}">`).join('')}</div>
+    <p style="color:var(--ink)">Chọn đáp án đúng, viết từ và sắp xếp câu. Trả lời đúng liên tiếp để nhận thêm điểm!</p>
+    <div class="row"><button class="btn" id="go">Bắt đầu / Start ▶</button></div>
+  </div>`;
+  $('#go').onclick=()=>{beep(520,.1);show()};
+}
+
+function show(){
+  locked=false;
+  const q=QUESTIONS[i];
+  $('#bar').style.width=(i/QUESTIONS.length*100)+'%';
+  let h=`<div class="qno">Question ${i+1} / ${QUESTIONS.length}</div>`;
+  const pr=esc(q.p).replace('____','<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+  if(q.ctx) h+=`<div class="ctx">${esc(q.ctx)}</div>`;
+  h+=`<div class="prompt">${pr}</div>`;
+  if(q.img) h+=`<div class="pic"><img alt="" src="${IMG[q.img]}"></div>`;
+  if(q.t==='mc'){
+    q._o=shuffle(q.o);
+    h+=`<div class="opts" role="group">`+q._o.map((o,k)=>`<button class="opt${q._o.some(x=>x.length>26)?' long':''}" data-k="${k}"><span class="k">${k+1}</span><span>${esc(o)}</span></button>`).join('')+`</div>`;
+  } else if(q.t==='type'){
+    h+=`<div class="pattern" id="pat">${q.a.split('').map(c=>c===' '?' ':'_').join(' ')}</div>
+        <div class="typebox"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><button class="btn" id="chk">Check ✔</button></div>`;
+  } else {
+    q._cur=[];
+    h+=`<div class="slot" id="slot" aria-label="Your sentence"></div><div class="chips" id="chips"></div>
+        <div class="row"><button class="btn alt" id="clr">Làm lại</button><button class="btn" id="chk">Check ✔</button></div>`;
+  }
+  h+=`<div class="fb" id="fb" role="status" aria-live="polite"></div><div class="row"><button class="btn hidden" id="next"></button></div>`;
+  main.innerHTML=h;
+  if(q.t==='mc') main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMC(+b.dataset.k));
+  if(q.t==='type'){
+    const inp=$('#ans');inp.focus();
+    $('#chk').onclick=checkType; inp.onkeydown=e=>{if(e.key==='Enter')checkType()};
+  }
+  if(q.t==='order'){ q._pool=shuffle(q.w); drawOrder(); $('#clr').onclick=()=>{q._cur=[];drawOrder()}; $('#chk').onclick=checkOrder; }
+}
+function drawOrder(){
+  const q=QUESTIONS[i];
+  const used={}; q._cur.forEach(w=>used[w]=(used[w]||0)+1);
+  const left={};
+  $('#slot').innerHTML=q._cur.map((w,k)=>`<button class="chip" data-k="${k}">${esc(w)}</button>`).join('')||'<span style="color:#9db8d6">Bấm vào các từ để ghép câu…</span>';
+  const cnt={};
+  $('#chips').innerHTML=q._pool.map((w,k)=>{
+    cnt[w]=(cnt[w]||0)+1; const dis=cnt[w]<=(used[w]||0);
+    return `<button class="chip" data-w="${esc(w)}" ${dis?'disabled':''}>${esc(w)}</button>`}).join('');
+  $('#slot').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(locked)return;q._cur.splice(+b.dataset.k,1);drawOrder()});
+  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(locked)return;q._cur.push(b.dataset.w);drawOrder()});
+}
+function finish(ok,detail){
+  locked=true;
+  const q=QUESTIONS[i];
+  res.push(ok);
+  if(ok){streak++;best=Math.max(best,streak);score+=100+Math.min(streak-1,5)*20;sOK();confetti(streak>2?40:20)}
+  else{streak=0;sNO()}
+  stats();
+  const fb=$('#fb');
+  fb.className='fb show '+(ok?'ok':'no');
+  fb.innerHTML=(ok?['Great job! 🎉','Excellent! ⭐','Well done! 👏','Super! 🌟'][i%4]:'Not quite… ')+(ok?'':`<span>${detail||''}</span>`)+`<small>${esc(q.e)}</small>`;
+  const nx=$('#next');nx.classList.remove('hidden');
+  nx.textContent=(i===QUESTIONS.length-1)?'Xem kết quả 🏆':'Câu tiếp theo ▶';
+  nx.onclick=next; nx.focus();
+}
+function answerMC(k){
+  if(locked)return;
+  const q=QUESTIONS[i];const ch=q._o[k];const ok=ch===q.a;
+  main.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q._o[j]===q.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+  finish(ok,`The answer is: <u>${esc(q.a)}</u>`);
+}
+function checkType(){
+  if(locked)return;
+  const q=QUESTIONS[i];const v=$('#ans').value.trim().toLowerCase();
+  if(!v){return}
+  const ok=v===q.a.toLowerCase();
+  $('#ans').disabled=true;$('#chk').disabled=true;
+  $('#pat').textContent=q.a.split('').join(' ');$('#pat').style.color=ok?'var(--green)':'var(--red)';
+  finish(ok,`The answer is: <u>${esc(q.a)}</u>`);
+}
+function checkOrder(){
+  if(locked)return;
+  const q=QUESTIONS[i];
+  if(!q._cur.length)return;
+  const v=q._cur.join(' ');const ok=v.toLowerCase()===q.a.toLowerCase();
+  $('#chk').disabled=true;$('#clr').disabled=true;
+  document.querySelectorAll('.chip').forEach(b=>b.disabled=true);
+  finish(ok,`Correct: <u>${esc(q.a)}</u>`);
+}
+function next(){
+  i++;
+  if(i>=QUESTIONS.length)return end();
+  show();
+}
+function end(){
+  $('#bar').style.width='100%';
+  const n=res.filter(Boolean).length,pct=n/QUESTIONS.length;
+  const stars=pct>=.9?3:pct>=.7?2:pct>=.4?1:0;
+  sWin();confetti(60);
+  main.innerHTML=`<div class="hero">
+    <div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    <div class="big">${n} / ${QUESTIONS.length}</div>
+    <p style="color:var(--ink);font-size:24px">Điểm: <b>${score}</b> · Chuỗi đúng dài nhất: <b>${best}</b> 🔥</p>
+    <p style="color:var(--ink)">${stars===3?'Amazing! Em giỏi quá! 🏆':stars===2?'Very good! Cố lên thêm chút nữa nhé! 💪':stars===1?'Good try! Ôn lại bài rồi chơi lại nhé! 📘':'Keep practising! Chơi lại nào! 🌱'}</p>
+    <div class="review">${res.map((r,k)=>`<span class="${r?'y':'n'}">${k+1} ${r?'✓':'✗'}</span>`).join('')}</div>
+    <div class="row"><button class="btn" id="again">Chơi lại ↻</button></div>
+  </div>`;
+  $('#again').onclick=start;
+}
+document.addEventListener('keydown',e=>{
+  const q=QUESTIONS[i]; if(!q||!$('#go')&&false)return;
+  if(e.target.tagName==='INPUT')return;
+  if(!locked&&q&&q.t==='mc'&&/^[1-4]$/.test(e.key)){answerMC(+e.key-1)}
+  else if(e.key==='Enter'){const nx=$('#next');if(nx&&!nx.classList.contains('hidden'))next();}
+});
+start();
+</script>
+</body>
+</html>
